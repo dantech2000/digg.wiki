@@ -88,6 +88,29 @@ ones for a personal default:
 | `+additional` | Show additional section (default) | `+noadditional` |
 | `+noadditional` | Hide additional section | `+additional` |
 
+### Color output
+
+By default, `digg` emits color only when standard output is a terminal. It
+also respects the [NO_COLOR](https://no-color.org/) convention: set `NO_COLOR`
+to any non-empty value to disable ANSI colors.
+
+```sh
+NO_COLOR=1 digg example.com
+```
+
+| Option | Effect | Off-switch |
+|---|---|---|
+| `+color` | Force ANSI color output, including through a compatible pipe such as `less -R` | `+nocolor` |
+| `+nocolor` | Disable ANSI color output | `+color` |
+
+Explicit `+color` and `+nocolor` options take precedence over `NO_COLOR`, so
+you can set a personal `+nocolor` default in `~/.diggrc` and override it for
+one invocation:
+
+```sh
+digg example.com +color | less -R
+```
+
 ### Server default
 
 A default server can be set the same way you'd pass it on the command line:
@@ -95,11 +118,6 @@ A default server can be set the same way you'd pass it on the command line:
 ```
 @1.1.1.1
 ```
-
-> Colored output isn't yet configurable — `digg` auto-detects whether
-> stdout is a terminal and disables color automatically when piped, but
-> there's currently no `+nocolor` flag or `NO_COLOR` support to force it
-> off in a terminal. See the project's open issues for status.
 
 ## Example `~/.diggrc`
 
