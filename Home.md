@@ -8,3 +8,4 @@ full command reference.
 
 - [Configuration](Configuration) — how to set personal defaults via
   `~/.diggrc`
+- [DNSSEC](DNSSEC) — requesting and validating DNSSEC records
